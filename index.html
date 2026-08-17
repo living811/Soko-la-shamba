@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soko la Shamba</title>
+<style>
+body{font-family:Arial;background:#f0f8f0;margin:0;padding:10px;}
+.header{background:#2E7D32;color:white;padding:15px;text-align:center;border-radius:10px;}
+.card{background:white;padding:15px;margin:10px 0;border-radius:10px;box-shadow:0 2px 5px #ccc;}
+input,select,button{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:5px;box-sizing:border-box;}
+button{background:#2E7D32;color:white;font-weight:bold;border:none;cursor:pointer;}
+.btn-whatsapp{background:#25D366;}
+.bei{color:#2E7D32;font-size:18px;font-weight:bold;}
+img{width:100%;border-radius:10px;margin-top:10px;max-height:200px;object-fit:cover;}
+.search-box{margin-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="header"><h2>🌾 Soko la Shamba</h2><p>Mkulima na Mfanyabiashara</p></div>
+
+<div class="card">
+<h3>➕ Weka Tangazo</h3>
+<input id="jina" placeholder="Jina lako">
+<select id="zao">
+  <option>Mahindi</option><option>Maharage</option><option>Alizeti</option>
+  <option>Viazi</option><option>Dengu</option><option>Uwele</option>
+  <option>Mboga</option><option>Matunda</option>
+</select>
+<input id="kg" type="number" placeholder="Kg Ngapi">
+<input id="bei" type="number" placeholder="Bei kwa Kg - Tsh">
+<input id="mkoa" placeholder="Mkoa na Kijiji">
+<input id="simu" type="tel" placeholder="Namba ya Simu 07...">
+<input id="picha" type="file" accept="image/*">
+<button onclick="wekaTangazo()">Tuma Tangazo</button>
+</div>
+
+<div class="card">
+<h3>🔍 Tafuta Mazao</h3>
+<input class="search-box" id="search" placeholder="Tafuta kwa zao au mkoa..." onkeyup="onyeshaMatangaazo()">
+<div id="orodha"></div>
+</div>
+
+<script>
+let matangaazo=[];
+function wekaTangazo(){
+ let file=document.getElementById('picha').files[0];
+ if(!file){alert('Tafadhali chagua picha');return;}
+ let reader=new FileReader();
+ reader.onload=function(e){
+  matangaazo.push({
+   jina:jina.value,zao:zao.value,kg:kg.value,bei:bei.value,
+   mkoa:mkoa.value,simu:simu.value,picha:e.target.result
+  });
+  onyeshaMatangaazo();alert('Tangazo limewekwa!')
+  document.querySelectorAll('input').forEach(i=>i.value='');
+ }
+ reader.readAsDataURL(file)}
+
+function onyeshaMatangaazo(){
+ let search = document.getElementById('search').value.toLowerCase();
+ let html='';
+ matangaazo.filter(t=>t.zao.toLowerCase().includes(search)||t.mkoa.toLowerCase().includes(search))
+.forEach(t=>{
+  html+=`<div class="card">
+   <h4>${t.zao} - ${t.kg}Kg</h4><img src="${t.picha}">
+   <p><b>Mkulima:</b>${t.jina}</p><p><b>Mahali:</b>${t.mkoa}</p>
+   <p class="bei">Tsh ${t.bei} / Kg</p>
+   <a href="tel:${t.simu}"><button>Piga Simu</button></a>
+   <a href="https://wa.me/255${t.simu.substring(1)}" target="_blank"><button class="btn-whatsapp">WhatsApp</button></a>
+  </div>`});
+ orodha.innerHTML=html || '<p>Hakuna tangazo linalolingana</p>'}
+</script>
+</body>
+</html>
